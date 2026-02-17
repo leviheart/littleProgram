@@ -1,0 +1,176 @@
+/**
+ * ========================================
+ * 商品卡片组件样式
+ * ========================================
+ */
+
+/* 卡片容器 */
+.product-card {
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+/* ========================================
+   网格模式样式
+   ======================================== */
+.product-card.grid {
+  /* 网格模式下的样式 */
+}
+
+.product-card.grid .product-image-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* 1:1 宽高比 */
+}
+
+.product-card.grid .product-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.product-card.grid .product-info {
+  padding: 16rpx;
+}
+
+.product-card.grid .product-name {
+  font-size: 26rpx;
+  line-height: 1.4;
+  height: 72rpx;
+}
+
+.product-card.grid .product-subtitle {
+  display: none;
+}
+
+.product-card.grid .product-sales {
+  display: none;
+}
+
+/* ========================================
+   横向滚动模式样式
+   ======================================== */
+.product-card.scroll {
+  width: 240rpx;
+}
+
+.product-card.scroll .product-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 240rpx;
+}
+
+.product-card.scroll .product-image {
+  width: 100%;
+  height: 100%;
+}
+
+.product-card.scroll .product-info {
+  padding: 12rpx;
+}
+
+.product-card.scroll .product-name {
+  font-size: 24rpx;
+  line-height: 1.3;
+  height: 62rpx;
+}
+
+.product-card.scroll .product-subtitle {
+  font-size: 20rpx;
+  color: var(--text-placeholder);
+  margin-top: 4rpx;
+}
+
+.product-card.scroll .product-sales {
+  display: none;
+}
+
+/* ========================================
+   商品图片容器
+   ======================================== */
+.product-image-wrap {
+  position: relative;
+}
+
+/* 商品标签 */
+.product-tags {
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 8rpx;
+  font-size: 18rpx;
+  border-radius: 4rpx;
+  color: #ffffff;
+}
+
+.tag-hot {
+  background-color: #ff4d4f;
+}
+
+.tag-new {
+  background-color: #52c41a;
+}
+
+/* ========================================
+   商品信息
+   ======================================== */
+.product-info {
+  background-color: #ffffff;
+}
+
+/* 商品名称 */
+.product-name {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* 商品副标题 */
+.product-subtitle {
+  color: var(--text-secondary);
+}
+
+/* 价格行 */
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 8rpx;
+}
+
+/* 当前价格 */
+.price-current {
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+}
+
+.price-value {
+  font-size: 32rpx;
+}
+
+/* 原价 */
+.price-original {
+  margin-left: 8rpx;
+  color: var(--text-placeholder);
+  font-size: 22rpx;
+  text-decoration: line-through;
+}
+
+/* 销量 */
+.product-sales {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--text-placeholder);
+}

@@ -1,0 +1,49 @@
+<!--product-card.wxml-->
+<!--
+  ========================================
+  商品卡片组件模板
+  ========================================
+-->
+
+<view class="product-card {{mode}}" bindtap="onTap">
+  <!-- 商品图片 -->
+  <view class="product-image-wrap">
+    <image 
+      class="product-image" 
+      src="{{product.mainImage || '/images/product-default.png'}}" 
+      mode="aspectFill"
+      lazy-load
+    ></image>
+    
+    <!-- 标签 -->
+    <view class="product-tags" wx:if="{{product.isHot || product.isNew}}">
+      <text class="tag tag-hot" wx:if="{{product.isHot}}">热销</text>
+      <text class="tag tag-new" wx:if="{{product.isNew}}">新品</text>
+    </view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="product-info">
+    <!-- 商品名称 -->
+    <view class="product-name ellipsis-2">{{product.name}}</view>
+    
+    <!-- 商品副标题 -->
+    <view class="product-subtitle ellipsis" wx:if="{{product.subtitle}}">{{product.subtitle}}</view>
+    
+    <!-- 价格信息 -->
+    <view class="product-price-row">
+      <view class="price-current">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{priceText}}</text>
+      </view>
+      <view class="price-original" wx:if="{{originalPriceText}}">
+        <text>¥{{originalPriceText}}</text>
+      </view>
+    </view>
+    
+    <!-- 销量 -->
+    <view class="product-sales" wx:if="{{product.sales}}">
+      <text>已售 {{product.sales}} {{product.unit || '件'}}</text>
+    </view>
+  </view>
+</view>

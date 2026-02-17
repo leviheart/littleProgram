@@ -1,0 +1,109 @@
+# ========================================
+# 防盗标签商城后端服务配置文件
+# ========================================
+# 
+# 本配置文件包含应用程序的所有配置项
+# 包括：服务器配置、数据库配置、MyBatis配置等
+# ========================================
+
+# ----------------------------------------
+# 服务器配置
+# ----------------------------------------
+server:
+  port: 9090
+  servlet:
+    context-path: /api
+
+# ----------------------------------------
+# Spring框架配置
+# ----------------------------------------
+spring:
+  application:
+    name: security-tag-mall
+  
+  # 解决Swagger与Spring MVC的兼容性问题
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  
+  # 数据源配置（使用H2内存数据库，无需安装MySQL）
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:security_tag_mall;DB_CLOSE_DELAY=-1;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: 
+  
+  # H2控制台配置
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # SQL初始化配置
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  
+  # Jackson JSON配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+# ----------------------------------------
+# MyBatis-Plus配置
+# ----------------------------------------
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.securitytag.mall.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# ----------------------------------------
+# JWT令牌配置
+# ----------------------------------------
+jwt:
+  secret: SecurityTagMallSecretKey2024PleaseChangeThisInProduction
+  expiration: 604800000
+  header: Authorization
+  prefix: Bearer
+
+# ----------------------------------------
+# 文件上传配置
+# ----------------------------------------
+file:
+  upload-path: d:/upload/mall/
+  allowed-types: jpg,jpeg,png,gif,bmp,webp
+  access-url: /api/file/
+
+# ----------------------------------------
+# 微信小程序配置
+# ----------------------------------------
+wechat:
+  appid: your_wechat_appid
+  secret: your_wechat_secret
+  login-url: https://api.weixin.qq.com/sns/jscode2session
+
+# ----------------------------------------
+# 日志配置
+# ----------------------------------------
+logging:
+  level:
+    com.securitytag.mall: debug
+    com.securitytag.mall.mapper: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'

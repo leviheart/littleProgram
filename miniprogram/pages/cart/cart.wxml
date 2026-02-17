@@ -1,0 +1,72 @@
+<!--cart.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">购物车</text>
+    <text class="page-subtitle">共{{cartData.totalCount || 0}}件商品</text>
+  </view>
+
+  <block wx:if="{{cartData && cartData.items.length > 0}}">
+    <!-- 购物车列表 -->
+    <view class="cart-list">
+      <view class="cart-item" wx:for="{{cartData.items}}" wx:key="cartId">
+        <view class="item-checkbox" bindtap="onSelectItem" data-cart-id="{{item.cartId}}" data-selected="{{item.selected}}">
+          <view class="checkbox {{item.selected ? 'checked' : ''}}">
+            <text wx:if="{{item.selected}}">✓</text>
+          </view>
+        </view>
+        <image class="item-image" src="{{item.productImage}}" mode="aspectFill" lazy-load></image>
+        <view class="item-info">
+          <view class="item-name">{{item.productName}}</view>
+          <view class="item-price-wrap">
+            <text class="item-price-unit">¥</text>
+            <text class="item-price">{{item.price}}</text>
+          </view>
+          <view class="item-actions">
+            <view class="quantity-selector">
+              <view class="qty-btn" bindtap="onQuantityChange" data-cart-id="{{item.cartId}}" data-quantity="{{item.quantity}}" data-type="minus">−</view>
+              <text class="qty-num">{{item.quantity}}</text>
+              <view class="qty-btn" bindtap="onQuantityChange" data-cart-id="{{item.cartId}}" data-quantity="{{item.quantity}}" data-type="plus">+</view>
+            </view>
+            <view class="delete-btn" bindtap="onDeleteItem" data-cart-id="{{item.cartId}}">
+              <text class="delete-icon">🗑️</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部结算栏 -->
+    <view class="bottom-bar">
+      <view class="select-all" bindtap="onSelectAll">
+        <view class="checkbox {{cartData.allSelected ? 'checked' : ''}}">
+          <text wx:if="{{cartData.allSelected}}">✓</text>
+        </view>
+        <text class="select-all-text">全选</text>
+      </view>
+      <view class="total-info">
+        <text class="total-label">合计:</text>
+        <text class="total-unit">¥</text>
+        <text class="total-price">{{cartData.selectedAmount}}</text>
+      </view>
+      <button class="submit-btn" bindtap="onSubmit">
+        <text>结算</text>
+        <text class="submit-count">({{cartData.selectedCount}})</text>
+      </button>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && (!cartData || cartData.items.length === 0)}}">
+    <text class="empty-icon">🛒</text>
+    <text class="empty-text">购物车空空如也</text>
+    <text class="empty-tip">快去挑选心仪的商品吧~</text>
+    <button class="shop-btn" bindtap="goShopping">去逛逛</button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,78 @@
+<!--mine.wxml-->
+<view class="container">
+  <!-- 用户信息区域 -->
+  <view class="user-section">
+    <view class="user-bg">
+      <view class="bg-circle circle-1"></view>
+      <view class="bg-circle circle-2"></view>
+    </view>
+    <view class="user-content">
+      <block wx:if="{{isLogin && userInfo}}">
+        <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <view class="nickname">{{userInfo.nickname}}</view>
+          <view class="phone">{{userInfo.phone}}</view>
+        </view>
+        <view class="logout-btn" bindtap="onLogout">退出</view>
+      </block>
+      <block wx:else>
+        <view class="avatar-wrap">
+          <text class="avatar-placeholder">👤</text>
+        </view>
+        <view class="login-prompt">
+          <view class="login-text">登录/注册</view>
+          <view class="login-tip">登录后享受更多服务</view>
+        </view>
+        <view class="login-btn" bindtap="onLogin">立即登录</view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 订单区域 -->
+  <view class="order-section">
+    <view class="section-header">
+      <view class="section-title">
+        <view class="title-line"></view>
+        <text>我的订单</text>
+      </view>
+      <view class="section-more" bindtap="onOrderTap">
+        <text>全部订单</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="order-menu">
+      <view class="menu-item" wx:for="{{orderStats}}" wx:key="status" bindtap="onOrderTap" data-status="{{item.status}}">
+        <view class="menu-icon-wrap">
+          <text class="menu-icon">{{item.icon}}</text>
+        </view>
+        <text class="menu-title">{{item.title}}</text>
+        <view class="menu-badge" wx:if="{{item.count > 0}}">{{item.count}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" wx:for="{{menuList}}" wx:key="title" bindtap="onMenuTap" data-url="{{item.url}}">
+      <view class="menu-left">
+        <view class="menu-icon-wrap">
+          <text class="menu-icon">{{item.icon}}</text>
+        </view>
+        <text class="menu-title">{{item.title}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 客服信息 -->
+  <view class="service-section">
+    <view class="service-item">
+      <text class="service-icon">📞</text>
+      <text class="service-text">客服热线: 400-888-8888</text>
+    </view>
+    <view class="service-item">
+      <text class="service-icon">⏰</text>
+      <text class="service-text">服务时间: 9:00-18:00</text>
+    </view>
+  </view>
+</view>

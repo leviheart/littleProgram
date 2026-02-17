@@ -1,0 +1,138 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 顶部搜索栏 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="logo">
+        <text class="logo-icon">🛡️</text>
+        <text class="logo-text">防盗标签商城</text>
+      </view>
+      <view class="search-bar" bindtap="onSearch">
+        <text class="search-icon">🔍</text>
+        <text class="search-placeholder">搜索防盗标签、防盗扣...</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-wrap">
+    <swiper class="banner-swiper" indicator-dots autoplay circular interval="4000" duration="600" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#fff">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <image class="banner-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="banner-overlay">
+          <text class="banner-title">{{item.title}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="section category-section" wx:if="{{categories.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">
+        <view class="title-line"></view>
+        <text>产品分类</text>
+      </view>
+    </view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-category="{{item}}">
+        <view class="category-icon-wrap">
+          <text class="category-icon">{{item.icon}}</text>
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热销商品 -->
+  <view class="section" wx:if="{{hotProducts.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">
+        <view class="title-line hot"></view>
+        <text>热销爆款</text>
+      </view>
+    </view>
+    <scroll-view class="product-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="product-scroll-content">
+        <view class="product-card hot-card" wx:for="{{hotProducts}}" wx:key="id" bindtap="onProductTap" data-product="{{item}}">
+          <view class="product-image-wrap">
+            <image class="product-image" src="{{item.mainImage}}" mode="aspectFill" lazy-load></image>
+            <view class="product-tags">
+              <text class="tag hot-tag" wx:if="{{item.isHot === 1}}">热销</text>
+              <text class="tag new-tag" wx:if="{{item.isNew === 1}}">新品</text>
+            </view>
+          </view>
+          <view class="product-info">
+            <view class="product-name">{{item.name}}</view>
+            <view class="product-subtitle">{{item.subtitle}}</view>
+            <view class="product-price-row">
+              <view class="product-price">
+                <text class="price-unit">¥</text>
+                <text class="price-num">{{item.price}}</text>
+              </view>
+              <view class="product-sales">已售{{item.sales}}+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 推荐商品 -->
+  <view class="section" wx:if="{{recommendProducts.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">
+        <view class="title-line recommend"></view>
+        <text>为你推荐</text>
+      </view>
+    </view>
+    <view class="product-grid">
+      <view class="product-card grid-card" wx:for="{{recommendProducts}}" wx:key="id" bindtap="onProductTap" data-product="{{item}}">
+        <view class="product-image-wrap">
+          <image class="product-image" src="{{item.mainImage}}" mode="aspectFill" lazy-load></image>
+          <view class="product-tags">
+            <text class="tag hot-tag" wx:if="{{item.isHot === 1}}">热销</text>
+            <text class="tag new-tag" wx:if="{{item.isNew === 1}}">新品</text>
+          </view>
+        </view>
+        <view class="product-info">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-subtitle">{{item.subtitle}}</view>
+          <view class="product-price-row">
+            <view class="product-price">
+              <text class="price-unit">¥</text>
+              <text class="price-num">{{item.price}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部品牌区 -->
+  <view class="brand-section">
+    <view class="brand-item">
+      <text class="brand-icon">✓</text>
+      <text class="brand-text">正品保障</text>
+    </view>
+    <view class="brand-item">
+      <text class="brand-icon">🚚</text>
+      <text class="brand-text">快速发货</text>
+    </view>
+    <view class="brand-item">
+      <text class="brand-icon">💬</text>
+      <text class="brand-text">专业客服</text>
+    </view>
+    <view class="brand-item">
+      <text class="brand-icon">🔄</text>
+      <text class="brand-text">售后无忧</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>
